@@ -12,13 +12,7 @@
       "position": [
         640,
         360
-      ],
-      "credentials": {
-        "openAiApi": {
-          "id": "PHFKmuDYWAWJyAHe",
-          "name": "OpenAi account"
-        }
-      }
+      ]
     },
     {
       "parameters": {
@@ -31,13 +25,7 @@
       "position": [
         1660,
         360
-      ],
-      "credentials": {
-        "openAiApi": {
-          "id": "PHFKmuDYWAWJyAHe",
-          "name": "OpenAi account"
-        }
-      }
+      ]
     },
     {
       "parameters": {
@@ -62,21 +50,15 @@
       "position": [
         -160,
         780
-      ],
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "vBDzrDMXMNFgtVf9",
-          "name": "Google Drive account"
-        }
-      }
+      ]
     },
     {
       "parameters": {
         "operation": "download",
         "fileId": {
           "__rl": true,
-          "value": "https://drive.google.com/file/d/1Ce2evOt4kIxYgCIIWOTKjDYw_TEwwhtq/view?usp=drive_link",
-          "mode": "url"
+          "mode": "id",
+          "value": "={{ $json.driveFileId }}"
         },
         "options": {
           "binaryPropertyName": "data",
@@ -94,13 +76,7 @@
       "position": [
         60,
         780
-      ],
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "vBDzrDMXMNFgtVf9",
-          "name": "Google Drive account"
-        }
-      }
+      ]
     },
     {
       "parameters": {
@@ -155,13 +131,7 @@
       "position": [
         440,
         1000
-      ],
-      "credentials": {
-        "openAiApi": {
-          "id": "PHFKmuDYWAWJyAHe",
-          "name": "OpenAi account"
-        }
-      }
+      ]
     },
     {
       "parameters": {
@@ -206,13 +176,7 @@
       "position": [
         1160,
         500
-      ],
-      "credentials": {
-        "openAiApi": {
-          "id": "PHFKmuDYWAWJyAHe",
-          "name": "OpenAi account"
-        }
-      }
+      ]
     },
     {
       "parameters": {
@@ -245,13 +209,7 @@
       "position": [
         1300,
         380
-      ],
-      "credentials": {
-        "pineconeApi": {
-          "id": "ooxyNJwHOsFoFU7W",
-          "name": "PineconeApi account"
-        }
-      }
+      ]
     },
     {
       "parameters": {
@@ -271,13 +229,7 @@
       "position": [
         540,
         780
-      ],
-      "credentials": {
-        "pineconeApi": {
-          "id": "ooxyNJwHOsFoFU7W",
-          "name": "PineconeApi account"
-        }
-      }
+      ]
     },
     {
       "parameters": {
@@ -346,13 +298,7 @@
         300
       ],
       "id": "df63946f-426f-4484-aa4e-b4dae4ff6a26",
-      "name": "SerpAPI",
-      "credentials": {
-        "serpApi": {
-          "id": "lsbBUPJ5EVjCl45d",
-          "name": "SerpAPI account"
-        }
-      }
+      "name": "SerpAPI"
     },
     {
       "parameters": {
@@ -366,13 +312,7 @@
         520
       ],
       "id": "6fbfe3c1-bea5-459f-b2b6-586a59cae105",
-      "name": "Zep",
-      "credentials": {
-        "zepApi": {
-          "id": "TRvT6eCcKfl5vpOz",
-          "name": "Zep Api account"
-        }
-      }
+      "name": "Zep"
     },
     {
       "parameters": {
@@ -397,13 +337,7 @@
         880
       ],
       "id": "c7953720-fd35-4b52-8a51-fdb5ec88ef20",
-      "name": "HTTP Request",
-      "credentials": {
-        "zepApi": {
-          "id": "TRvT6eCcKfl5vpOz",
-          "name": "Zep Api account"
-        }
-      }
+      "name": "HTTP Request"
     },
     {
       "parameters": {
@@ -441,13 +375,7 @@
         880
       ],
       "id": "ae84b765-9967-4ea1-922f-6866d0b3a1f9",
-      "name": "HTTP Request1",
-      "credentials": {
-        "zepApi": {
-          "id": "TRvT6eCcKfl5vpOz",
-          "name": "Zep Api account"
-        }
-      }
+      "name": "HTTP Request1"
     },
     {
       "parameters": {
@@ -630,13 +558,7 @@
         880
       ],
       "id": "c39e31ac-3381-4642-a2b4-98000ce8f5bf",
-      "name": "Google Sheets",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "IKl9sX1aVQI8pvAf",
-          "name": "Google Sheets account"
-        }
-      }
+      "name": "Google Sheets"
     },
     {
       "parameters": {},
@@ -648,6 +570,40 @@
       ],
       "id": "ba75fef4-c65d-42e4-948c-d53104d34bb6",
       "name": "Window Buffer Memory"
+    },
+    {
+      "parameters": {},
+      "id": "7877d673-b8f8-4bbc-bc01-fcceda01679a",
+      "name": "Start file import",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0d763631-4d61-4609-95a3-2c03463e01fd",
+              "name": "driveFileId",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6ee70bef-00a0-46ce-bb18-7fd7a9e09215",
+      "name": "Configure Drive file",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -180,
+        780
+      ]
     }
   ],
   "connections": {
@@ -860,6 +816,28 @@
           {
             "node": "RAG AI Agent",
             "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start file import": {
+      "main": [
+        [
+          {
+            "node": "Configure Drive file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Drive file": {
+      "main": [
+        [
+          {
+            "node": "Get File Content",
+            "type": "main",
             "index": 0
           }
         ]
